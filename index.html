@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentem landing page</title>
+<meta name="claude:search" content="A dark, product-led software landing page for Mentem, a tool that builds a mentorship offer and the funnel that sells it: landing page, VSL script, emails, SMS, confirmation page and funnel map. Visitors see an app mock-up, try an interactive offer engine with niche presets, browse generated assets by tab, and read steps, a comparison, scope and FAQs. Resembles a modern SaaS homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--s1:#13151a;--s2:#1a1d23;--line:#262a32;--ink:#f3f1ec;--mute:#a6a9b1;--acc:#1570ef;--acc2:#8cc4ff;--teal:#b8bec8;--ok:#5fd0a5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(56px,7vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;max-width:60ch;margin-top:18px}
+.kick{color:var(--acc2);font-weight:600;font-size:15px;margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:var(--acc);color:#ffffff}
+.btn.pri:hover{background:#2f86ff}
+.btn.sec{border-color:var(--line);background:var(--s1);color:var(--ink)}
+.btn.sec:hover{border-color:#3a3f49}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Manrope,sans-serif;text-decoration:none}
+.logo img{height:26px;width:auto;display:block}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.navr{margin-left:auto;display:flex;gap:10px;align-items:center}
+.navr .btn{min-height:40px;padding:0 16px;font-size:15px}
+.signin{color:var(--mute);text-decoration:none;font-size:15px;padding:8px}
+@media(max-width:960px){.links{display:none}}
+@media(max-width:420px){.signin{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(48px,6vw,88px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(50% 45% at 18% 20%,rgba(21,112,239,.28),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(150,160,180,.30),transparent 70%),radial-gradient(35% 30% at 60% 70%,rgba(140,196,255,.10),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,64px);align-items:center}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(19,21,26,.7);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute);margin-bottom:22px}
+.pill b{color:var(--acc2);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.micro{color:var(--mute);font-size:14px;margin-top:14px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* app mock */
+.app{background:var(--s1);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2c3038;display:block}
+.bar span{margin-left:10px}
+.panes{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:560px){.panes{grid-template-columns:minmax(0,1fr)}.form{border-right:0!important;border-bottom:1px solid var(--line)}}
+.form{padding:18px;border-right:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.form h4,.out h4{margin:0 0 2px;font:600 13px Inter,sans-serif;color:var(--mute)}
+.fld{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.fld small{display:block;font-size:13px;color:var(--mute)}
+.fld div{font-size:14px;font-weight:500}
+.out{padding:18px;display:grid;gap:14px;align-content:start}
+.offer{border-radius:14px;padding:16px;background:linear-gradient(140deg,#0f1c33,#1a1d23 60%);border:1px solid #1f3560}
+.offer .nm{font:800 20px Manrope,sans-serif}
+.offer .pr{color:var(--acc2);font-size:14px;margin-top:2px}
+.offer ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:#d9d6cf}
+.assets{display:grid;gap:6px}
+.as{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 10px;border-radius:9px;background:var(--s2)}
+.as em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ok)}
+.as.run em{color:var(--acc2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.as.run .dot{background:var(--acc);animation:pulse 1.2s ease-in-out infinite}
+.as.run{background:linear-gradient(90deg,var(--s2),#14223a,var(--s2));background-size:200% 100%;animation:sweep 2s linear infinite}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes sweep{to{background-position:-200% 0}}
+.review{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:12px}
+.av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#c9ced6,#7d8491);display:grid;place-items:center;font:700 11px Inter;color:#14161a;flex:none}
+.note{font-size:13px;color:var(--mute);margin-top:10px;text-align:right}
+
+/* output strip */
+.strip{border-block:1px solid var(--line);background:var(--s1);padding:20px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;color:var(--mute);font-size:15px}
+.strip b{color:var(--ink);font-weight:600}
+.strip span{display:flex;align-items:center;gap:8px}
+.strip span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* mechanism */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--s1)}
+.col.good{background:linear-gradient(160deg,#0e1a30,var(--s1) 55%);border-color:#1f3560}
+.col h3{margin-bottom:16px}
+.col ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:c}
+.col li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;color:#d9d6cf}
+.col li::before{counter-increment:c;content:counter(c);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--s2);color:var(--mute)}
+.col.good li::before{background:var(--acc);color:#ffffff}
+.col .res{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-weight:600}
+.col:not(.good) .res{color:var(--mute)}
+
+/* engine */
+.engine{background:linear-gradient(180deg,var(--bg),#0f1214)}
+.eng{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+@media(max-width:900px){.eng{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#ffffff}
+.princ{margin-top:28px;display:grid;gap:8px}
+.princ div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:10px;background:var(--s1);border:1px solid var(--line);font-size:15px}
+.princ span{white-space:nowrap}
+.princ small{color:var(--mute);font-size:13px;text-align:right}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.card header{padding:24px 26px;background:linear-gradient(130deg,#10203a,#16191e 70%);border-bottom:1px solid var(--line)}
+.card header small{color:var(--acc2);font-size:14px;font-weight:600}
+.card header h3{font-size:clamp(24px,3vw,32px);margin-top:6px;font-weight:800}
+.card header p{color:#d9d6cf;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.cell{padding:18px 26px;border-bottom:1px solid var(--line)}
+.cell:nth-child(odd){border-right:1px solid var(--line)}
+@media(max-width:560px){.cell:nth-child(odd){border-right:0}}
+.cell small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.cell ul{margin:0;padding-left:18px}
+.cell.wide{grid-column:1/-1;border-right:0}
+.card footer{padding:14px 26px;font-size:13px;color:var(--mute)}
+
+/* assets tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}
+.tab{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc);background:#0f1c33}
+.stage{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:stretch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.about{padding:28px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.about p{color:#d9d6cf;margin-top:12px}
+.about ul{margin:16px 0 0;padding-left:18px;color:var(--mute)}
+.prev{border-radius:18px;background:#f6f3ee;color:#16171a;padding:clamp(20px,3vw,34px);border:1px solid var(--line);position:relative;overflow:hidden}
+.prev .tag{position:absolute;top:14px;right:16px;font-size:13px;color:#6d6a64}
+.prev h4{font:800 clamp(22px,2.6vw,30px)/1.1 Manrope,sans-serif;margin:8px 0 10px;letter-spacing:-.02em}
+.prev p{margin:0 0 10px;font-size:15px;color:#3a3a3e}
+.prev .k{font-size:13px;color:#1557c0;font-weight:600}
+.prev .fakebtn{display:inline-block;margin-top:6px;background:#16171a;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600}
+.prev .row{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e2ddd4;font-size:14px}
+.prev .row b{flex:none;width:72px;color:#6d6a64;font-weight:600}
+.sms{display:grid;gap:8px;max-width:360px}
+.sms div{background:#e7e2d9;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.flow span{background:#fff;border:1px solid #e2ddd4;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.flow i{color:#1557c0;font-style:normal}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{padding:22px;border-radius:16px;background:var(--s1);border:1px solid var(--line);position:relative}
+.st .who{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:16px}
+.st .who.sw{background:#0f1c33;color:var(--acc2)}
+.st .who.tm{background:#1d2129;color:#d3d7de}
+.st .who.yu{background:var(--s2);color:var(--mute)}
+.st p{color:var(--mute);font-size:15px;margin-top:8px}
+.st .n{position:absolute;top:18px;right:20px;font:800 28px Manrope;color:#2a2e36}
+
+/* compare */
+.tblw{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:700 16px Manrope,sans-serif;color:var(--mute)}
+thead th.us{color:var(--ink)}
+td.us{background:rgba(21,112,239,.07);color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+td{color:var(--mute)}
+td:first-child{color:var(--ink);font-weight:500}
+.y{color:var(--ok);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 16px;padding-inline-start:calc(8em + 16px);text-align:start}.stack td:first-child{padding-inline-start:16px;font-weight:700}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:first-child::before{display:none}.stack td.us{background:none}}
+
+/* scope */
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.scope{grid-template-columns:minmax(0,1fr)}}
+.areas{display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--s1)}
+.ar small{display:block;color:var(--mute);font-size:14px}
+.ar b{font-weight:600}
+.ar span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--s2);color:var(--mute);white-space:nowrap}
+.ar.on{border-color:var(--acc);background:linear-gradient(110deg,#0f1c33,var(--s1) 70%)}
+.ar.on span{background:var(--acc);color:#ffffff}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:700 18px Manrope,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 20px;max-width:62ch}
+
+/* final */
+.final{position:relative;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 50% 100%,rgba(21,112,239,.25),transparent 70%),radial-gradient(30% 40% at 15% 20%,rgba(150,160,180,.18),transparent 70%);pointer-events:none}
+.final .wrap{position:relative;max-width:760px}
+.final .lede{margin-inline:auto}
+.wl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.wl input{min-height:48px;width:min(100%,320px);padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:16px Inter,sans-serif}
+.wl input::placeholder{color:#7c8089}
+#wlmsg{min-height:24px;margin-top:12px;color:var(--acc2);font-size:14px}
+
+footer.ft{border-top:1px solid var(--line);padding:40px max(5vw,16px);color:var(--mute);font-size:14px}
+footer.ft .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer.ft nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:20px;flex-wrap:wrap}
+footer.ft a{text-decoration:none}footer.ft a:hover{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mentem home"><img src="logo.png" alt="Mentem" width="203" height="26"></a>
+    <div class="links">
+      <a href="#engine">The offer engine</a>
+      <a href="#builds">What it builds</a>
+      <a href="#how">How it works</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="navr">
+      <a class="signin" href="#top">Sign in</a>
+      <a class="btn pri" href="#start">Book a demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>New</b> The offer engine for mentorships</span>
+      <h1>Your offer, and everything that sells it, built for you.</h1>
+      <p class="lede">Fill in one onboarding form. Mentem builds your mentorship offer, then generates the landing page, VSL script, emails, SMS, confirmation page and funnel to sell it. Our team reviews every piece before you launch.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#start">Book a demo</a>
+        <a class="btn sec" href="#engine">Try the offer engine</a>
+      </div>
+      <ul class="ticks">
+        <li>Built from the structure of offers that already sell, not a blank page</li>
+        <li>The whole sales infrastructure, generated from that one offer</li>
+        <li>Checked by a human before anything goes live</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="app" role="img" aria-label="Mentem app: an onboarding form on the left, and on the right the generated offer and a list of sales assets being built">
+        <div class="bar"><i></i><i></i><i></i><span>Mentem · New build</span></div>
+        <div class="panes">
+          <div class="form">
+            <h4>Onboarding</h4>
+            <div class="fld"><small>Who you help</small><div>Busy dads, 35–50</div></div>
+            <div class="fld"><small>Result you get them</small><div>Lose 10 kg in 90 days</div></div>
+            <div class="fld"><small>How you do it</small><div>3 home workouts a week, flexible meals</div></div>
+            <div class="fld"><small>Your proof</small><div>40 clients coached 1:1</div></div>
+            <div class="fld"><small>Price you're aiming for</small><div>$3k–$5k</div></div>
+          </div>
+          <div class="out">
+            <h4>Your offer</h4>
+            <div class="offer">
+              <div class="nm">The 90-Day Dad Reset</div>
+              <div class="pr">High-ticket group mentorship · $4,000</div>
+              <ul>
+                <li>Lose 10 kg in 90 days without a gym</li>
+                <li>Weekly coaching calls + form checks</li>
+                <li>Conditional results guarantee</li>
+              </ul>
+            </div>
+            <h4>Sales infrastructure</h4>
+            <div class="assets">
+              <div class="as"><span class="dot"></span>Landing page<em>Ready</em></div>
+              <div class="as"><span class="dot"></span>VSL script<em>Ready</em></div>
+              <div class="as"><span class="dot"></span>Email sequence · 7<em>Ready</em></div>
+              <div class="as run"><span class="dot"></span>SMS sequence · 5<em>Writing…</em></div>
+              <div class="as"><span class="dot" style="background:#3a3f49"></span>Confirmation page<em style="color:var(--mute)">Queued</em></div>
+            </div>
+            <div class="review"><span class="av">JR</span>Team review starts when the build finishes</div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Sample build for illustration</p>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <b>One form in. Seven assets out:</b>
+    <span>Offer</span><span>Landing page</span><span>VSL script</span><span>Emails</span><span>SMS</span><span>Confirmation page</span><span>Funnel</span>
+  </div>
+</div>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <span class="kick">Why most mentorships never launch</span>
+    <h2>You guessed at your offer. Then built the funnel from scratch.</h2>
+    <p class="lede">A guessed offer doesn't sell, and building the page, the VSL and the emails by hand takes so long that most people never launch. Mentem starts from offers that already work and builds the rest around yours.</p>
+    <div class="two">
+      <div class="col">
+        <h3>The usual way</h3>
+        <ol>
+          <li>Guess at an offer from what other coaches seem to charge</li>
+          <li>Write a landing page from a blank doc</li>
+          <li>Script and re-script a VSL</li>
+          <li>Piece together emails, SMS and a funnel from five tools and three courses</li>
+        </ol>
+        <p class="res">Months in, and still not live</p>
+      </div>
+      <div class="col good">
+        <h3>With Mentem</h3>
+        <ol>
+          <li>Answer one onboarding form about your niche, result and proof</li>
+          <li>The offer engine builds your offer from proven offer structures</li>
+          <li>The builder generates every page, script and message from that offer</li>
+          <li>Our team reviews it all, then you go live</li>
+        </ol>
+        <p class="res">Live in weeks, with an offer built on what sells</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band engine" id="engine">
+  <div class="wrap">
+    <span class="kick">The offer engine</span>
+    <h2>Built from 100 offers doing over $50M a year.</h2>
+    <p class="lede">We audited 100 top-tier offers and pulled out the principles behind every irresistible one. The engine applies them to your market and niche to find the strongest offer you can make.</p>
+    <div class="eng">
+      <div>
+        <h3>Pick a niche to see what it builds</h3>
+        <div class="chips" id="chips" role="group" aria-label="Sample niches"></div>
+        <div class="princ" id="princ"></div>
+      </div>
+      <div>
+        <article class="card" id="ocard" aria-live="polite"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="builds">
+  <div class="wrap">
+    <span class="kick">What it builds</span>
+    <h2>Every asset comes from your offer, so they all say the same thing.</h2>
+    <p class="lede">Once your offer is set, our builder takes it and writes the full sales infrastructure. You can edit everything before it goes live.</p>
+    <div class="tabs" role="tablist" aria-label="Generated assets" id="tabs"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<section class="band" id="how" style="background:#0f1214">
+  <div class="wrap">
+    <span class="kick">How it works</span>
+    <h2>Five steps to live. The software does the heavy lifting.</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <span class="kick">Compare</span>
+    <h2>A done-for-you build, without the agency timeline.</h2>
+    <div class="tblw">
+      <table class="stack">
+        <thead><tr><th></th><th class="us">Mentem</th><th>Doing it yourself</th><th>Agency or copywriter</th></tr></thead>
+        <tbody id="ctbl"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="scope" style="background:#0f1214">
+  <div class="wrap scope">
+    <div>
+      <span class="kick">One job, done properly</span>
+      <h2>Software that does everything does nothing.</h2>
+      <p class="lede">Every coaching business has to cover five areas. Mentem does the one that's hardest when you're starting out: building the offer and the infrastructure to sell it. It doesn't try to run your ads, your sales calls or your delivery.</p>
+    </div>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div>
+      <span class="kick">FAQ</span>
+      <h2>Questions people ask on the demo.</h2>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band final" id="start">
+  <div class="wrap">
+    <h2>See the offer Mentem would build for you.</h2>
+    <p class="lede">Tell us your niche on a short demo call and we'll show you the offer and the first pages it generates.</p>
+    <form class="wl" id="wl">
+      <label for="wlemail" style="position:absolute;left:-9999px">Email</label>
+      <input id="wlemail" type="email" placeholder="you@yourdomain.com" required autocomplete="email">
+      <button class="btn pri" type="submit">Book a demo</button>
+    </form>
+    <p id="wlmsg" role="status"></p>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" aria-label="Mentem home"><img src="logo.png" alt="Mentem" width="203" height="26"></a>
+      <p style="margin-top:10px;max-width:36ch">The offer engine for mentorships: your offer and everything that sells it, built for you.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#engine">Offer engine</a><a href="#builds">What it builds</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#top">Privacy</a><a href="#top">Terms</a>
+    </nav>
+    <p style="width:100%">© 2026 Mentem</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const P=[
+ ["Dream outcome","what they want, said their way"],
+ ["Mechanism","why this works when past tries didn't"],
+ ["Time to result","a clear window, not 'eventually'"],
+ ["Effort removed","what you do for them"],
+ ["Risk reversal","a guarantee built from the success path"],
+ ["Price anchor","set against the cost of the problem"]
+];
+
+const N=[
+ {k:"Fitness coach",name:"The 90-Day Dad Reset",price:"$4,000 · 12-week group mentorship",
+  promise:"Lose 10 kg in 90 days with three home workouts a week, no gym and no meal plans you'll quit.",
+  mech:"Flexible eating targets plus a 25-minute home routine, adjusted weekly from check-ins",
+  time:"90 days",
+  get:["Weekly group coaching call","Form checks by video","Private community"],
+  bonus:["Grocery-list builder","Travel workout pack"],
+  guar:"Do every workout and check-in, lose under 5 kg, get a full refund"},
+ {k:"Agency owner",name:"First Five Retainers",price:"$6,500 · 90-day mentorship",
+  promise:"Sign five retainer clients at $2k+ a month in 90 days, without paid ads.",
+  mech:"One niche, one outcome-based service, outbound to a hand-built list of 300 accounts",
+  time:"90 days",
+  get:["Twice-weekly implementation calls","Outreach script reviews","Proposal templates"],
+  bonus:["Pricing calculator","Client onboarding SOPs"],
+  guar:"Send the outreach we set, sign fewer than 3 clients, we coach you free until you do"},
+ {k:"Property investor",name:"The First Deal Programme",price:"$9,800 · 6-month mentorship",
+  promise:"Close your first buy-to-let deal in six months using a repeatable sourcing system.",
+  mech:"Area scoring model plus a weekly agent pipeline, so you see deals before they list",
+  time:"6 months",
+  get:["Deal analysis on every property","Fortnightly 1:1 calls","Agent call scripts"],
+  bonus:["Deal analyser spreadsheet","Refurb cost guide"],
+  guar:"Hit the weekly viewing target, no accepted offer by month six, we extend for free"},
+ {k:"Business coach",name:"Signature Offer Sprint",price:"$4,800 · 8-week mentorship",
+  promise:"Turn your expertise into a $5k signature offer and sell it to your first three clients.",
+  mech:"Productise one outcome you already deliver, then pre-sell it before you build it",
+  time:"8 weeks",
+  get:["Weekly hot-seat calls","Offer and pricing review","Sales call role-plays"],
+  bonus:["Discovery call script","Objection handling bank"],
+  guar:"Run the pre-sell plan, sign no one in 8 weeks, get your money back"}
+];
+let cur=0;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function drawEngine(){
+ $("chips").innerHTML=N.map((n,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(n.k)}</button>`).join("");
+ const n=N[cur];
+ const vals=[n.promise.split(",")[0],n.mech.split(",")[0],n.time,n.get[0],"Conditional guarantee",n.price.split(" · ")[0]];
+ $("princ").innerHTML=P.map((p,i)=>`<div><span>${p[0]}</span><small>${esc(vals[i])}</small></div>`).join("");
+ $("ocard").innerHTML=`<header><small>Generated offer · ${esc(n.k.toLowerCase())}</small><h3>${esc(n.name)}</h3><p>${esc(n.promise)}</p></header>
+ <div class="grid">
+  <div class="cell"><small>Price</small>${esc(n.price)}</div>
+  <div class="cell"><small>Time to result</small>${esc(n.time)}</div>
+  <div class="cell wide"><small>Mechanism</small>${esc(n.mech)}</div>
+  <div class="cell"><small>What they get</small><ul>${n.get.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="cell"><small>Bonuses</small><ul>${n.bonus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="cell wide" style="border-bottom:0"><small>Guarantee</small>${esc(n.guar)}</div>
+ </div>
+ <footer>Sample output, for illustration</footer>`;
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=+b.dataset.i;drawEngine();drawStage()});
+drawEngine();
+
+const A=[
+ {k:"Landing page",d:"A full sales page written around your offer's promise, mechanism and guarantee.",
+  l:["Headline and sub-headline options","Problem, mechanism and proof sections","Offer stack and guarantee","FAQ and call-to-action blocks"],
+  v:n=>`<span class="k">For ${esc(n.k.toLowerCase())}s' clients</span><h4>${esc(n.promise.split(",")[0])}.</h4><p>${esc(n.mech)}.</p><span class="fakebtn">Apply for ${esc(n.name)}</span>`},
+ {k:"VSL script",d:"A video sales letter script you can read straight to camera, in your voice.",
+  l:["Hook in the first 15 seconds","Story, problem and mechanism","Offer reveal and guarantee","Call to book"],
+  v:n=>`<span class="k">VSL script · opening</span><div class="row"><b>Hook</b><span>If you've tried before and it didn't stick, it wasn't you. It was the plan.</span></div><div class="row"><b>Promise</b><span>${esc(n.promise)}</span></div><div class="row"><b>Why now</b><span>${esc(n.mech)}.</span></div>`},
+ {k:"Emails",d:"A sequence that warms up applicants and gets them to show up to the call.",
+  l:["Welcome and expectation-setting","Mechanism and proof emails","Objection handling","Reminder before the call"],
+  v:n=>`<span class="k">Email 3 of 7</span><div class="row"><b>Subject</b><span>Why ${esc(n.time)} and not "someday"</span></div><div class="row"><b>Body</b><span>Most people quit because the plan asks too much. ${esc(n.name)} is built the other way round: ${esc(n.mech.toLowerCase())}.</span></div>`},
+ {k:"SMS",d:"Short texts that confirm bookings and cut no-shows.",
+  l:["Booking confirmation","Day-before and hour-before reminders","Missed-call follow-up"],
+  v:n=>`<span class="k">SMS sequence</span><div class="sms"><div>You're booked for your ${esc(n.name)} call tomorrow at 2pm. Reply C to confirm.</div><div>Starting in 1 hour. Have your one big goal ready, we'll build the plan around it.</div></div>`},
+ {k:"Confirmation page",d:"The page after booking, built to get people to show up ready to buy.",
+  l:["Next-steps checklist","Short pre-call video script","Proof and FAQ before the call"],
+  v:n=>`<span class="k">After booking</span><h4>You're in. Three things before your call.</h4><div class="row"><b>1</b><span>Watch the 4-minute pre-call video</span></div><div class="row"><b>2</b><span>Note your goal for the next ${esc(n.time)}</span></div><div class="row"><b>3</b><span>Add the call to your calendar</span></div>`},
+ {k:"Funnel",d:"The map that connects every page and message, ready to set up.",
+  l:["Page order and triggers","Which email or SMS fires when","What to track at each step"],
+  v:n=>`<span class="k">Funnel map · ${esc(n.name)}</span><div class="flow"><span>Content</span><i>→</i><span>Landing page</span><i>→</i><span>VSL</span><i>→</i><span>Application</span><i>→</i><span>Booked call</span><i>→</i><span>Confirmation page</span></div><p style="margin-top:14px">Emails run from application to call. SMS fire on booking, the day before, and one hour before.</p>`}
+];
+let tab=0;
+function drawStage(){
+ $("tabs").innerHTML=A.map((a,i)=>`<button class="tab" role="tab" id="tab-${i}" aria-selected="${i===tab}" aria-controls="stage" tabindex="${i===tab?0:-1}" data-i="${i}">${esc(a.k)}</button>`).join("");
+ const a=A[tab],n=N[cur];
+ $("stage").innerHTML=`<div class="about"><h3>${esc(a.k)}</h3><p>${esc(a.d)}</p><ul>${a.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div class="prev" role="tabpanel" aria-labelledby="tab-${tab}"><span class="tag">Sample · ${esc(n.k.toLowerCase())}</span>${a.v(n)}</div>`;
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=+b.dataset.i;drawStage();$("tab-"+tab).focus()});
+$("tabs").addEventListener("keydown",e=>{if(!/Arrow(Left|Right)/.test(e.key))return;tab=(tab+(e.key==="ArrowRight"?1:-1)+A.length)%A.length;drawStage();$("tab-"+tab).focus()});
+drawStage();
+
+const S=[
+ ["yu","You","Fill in the onboarding form","Your niche, the result you get people, how you do it and your proof."],
+ ["sw","Software","The engine builds your offer","Matched against the principles from the 100-offer audit."],
+ ["sw","Software","The builder writes your infrastructure","Landing page, VSL script, emails, SMS, confirmation page and funnel."],
+ ["tm","Our team","We review everything","A person checks every page and message before launch."],
+ ["yu","You + us","Go live","We help you put it all live, in real time."]
+];
+$("steps").innerHTML=S.map((s,i)=>`<div class="st"><span class="n">${i+1}</span><span class="who ${s[0]}">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p></div>`).join("");
+
+const C=[
+ ["Where the offer comes from","Structured from audited offers that sell","Your best guess","Their experience, varies by hire"],
+ ["Landing page, VSL, emails, SMS","All generated from one offer","Written one by one","Usually split across specialists"],
+ ["Confirmation page and funnel map","Included","Up to you","Often extra"],
+ ["Human review before launch","Every asset","None","Yes"],
+ ["Time to launch","Weeks","Often months","Often months"],
+ ["Changes later","Re-generate from the updated offer","Rewrite by hand","New brief, new invoice"]
+];
+$("ctbl").innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td class="us">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+
+const R=[
+ [1,"Creating the offer","The offer, plus the pages and messages to sell it","What Mentem does"],
+ [0,"Marketing","Getting eyeballs: content and ads","Not us"],
+ [0,"Selling","Sales calls and closing","Not us"],
+ [0,"Fulfilling","Delivering to your students","Use any tool"],
+ [0,"Operations","Running the business, tracking numbers","Use any tool"]
+];
+$("areas").innerHTML=R.map(r=>`<div class="ar${r[0]?" on":""}"><div><b>${r[1]}</b><small>${r[2]}</small></div><span>${r[3]}</span></div>`).join("");
+
+const F=[
+ ["Is this just ChatGPT with a prompt?","No. The engine builds your offer from the principles we pulled out of 100 offers doing over $50M a year, matched to your niche. The builder then writes every asset from that one offer, and a person on our team reviews it all before launch."],
+ ["What do I need to give it?","One onboarding form: who you help, the result you get them, how you do it, your proof and the price you're aiming for. The more specific you are, the sharper the offer."],
+ ["Who is it for?","Coaches, consultants and experts starting a high-ticket mentorship, usually priced between $3k and $10k. It's not built for physical products or local services."],
+ ["Can I edit what it writes?","Yes. Every page, script and message can be edited before it goes live. If you change the offer, you can re-generate the assets from it."],
+ ["Does it run my ads or sales calls?","No. Mentem does one job: building your offer and the infrastructure to sell it. Marketing, sales calls and delivery stay with you."],
+ ["How long until I'm live?","Most of it depends on how quickly you fill in the onboarding form and sign off the review. The build itself is the fast part."]
+];
+$("faqs").innerHTML=F.map((f,i)=>`<details${i?"":" open"}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+$("wl").addEventListener("submit",e=>{e.preventDefault();$("wlmsg").textContent="Thanks. This preview form isn't connected yet, so nothing was sent.";e.target.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
